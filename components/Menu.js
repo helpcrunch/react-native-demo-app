@@ -1,17 +1,19 @@
 import React, {useState} from "react";
 import {useNavigation} from '@react-navigation/native';
 import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
-import {hcwToggleWidget} from 'rn-helpcrunch';
+import {HelpCrunch} from 'rn-helpcrunch';
 import VectorImage from 'react-native-vector-image';
 import { useSignalEffect } from "@preact/signals-react";
-import { isWidgetActive } from "../store";
+import { isWidgetReady, unreadChats } from "../store";
 
 function Menu() {
   const navigation = useNavigation();
   const [widgetReady, setWidgetReady] = useState(false);
+  const [unread, setUnread] = useState(0);
 
   useSignalEffect(() => {
-    setWidgetReady(isWidgetActive.value)
+    setWidgetReady(isWidgetReady.value);
+    setUnread(unreadChats.value);
   });
 
   const openHome = () => {
@@ -20,7 +22,7 @@ function Menu() {
 
   const openChat = () => {
     if (!widgetReady) {return;}
-    hcwToggleWidget();
+    HelpCrunch.openChat().catch((error) => console.log('openChat failed: ' + error.code));
   };
 
   const openSecond = () => {
@@ -35,6 +37,7 @@ function Menu() {
       </TouchableOpacity>
       <TouchableOpacity style={[styles.chatButton, (widgetReady ? null : styles.chatButton_disabled)]} onPress={openChat}>
         <VectorImage source={require('../assets/icons/chat.svg')} />
+        {unread > 0 ? <Text style={styles.badge}>{unread}</Text> : null}
       </TouchableOpacity>
       <TouchableOpacity style={styles.navigationButton} onPress={openSecond}>
         <VectorImage source={require('../assets/icons/dots.svg')} />
@@ -81,6 +84,20 @@ const styles = StyleSheet.create({
     transform: 'translateY(0px)',
     backgroundColor: '#0061f6',
     boxShadow: '0 2 5 #333',
+  },
+  badge: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    minWidth: 22,
+    paddingHorizontal: 6,
+    borderRadius: 11,
+    overflow: 'hidden',
+    backgroundColor: '#e5484d',
+    color: '#ffffff',
+    fontSize: 12,
+    lineHeight: 22,
+    textAlign: 'center',
   },
   chatButton_disabled: {
     backgroundColor: '#ccc',

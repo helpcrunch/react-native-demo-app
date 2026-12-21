@@ -6,21 +6,24 @@ This is an basic example of integrating the Helpcrunch widget into ReactNative a
 
 ## Step 1: Prepare your widget
 
-Paste your {organization} & {appId} into the file ./components/Helpcrunch.js
+Paste your {organization} & {appId} into the file ./components/Helpcrunch.js. The app uses
+[rn-helpcrunch](https://www.npmjs.com/package/rn-helpcrunch) 1.0: `HelpCrunchWidget` is mounted once above the
+app's screens, and the methods are called on `HelpCrunch` (the chat button and the Details screen).
 
 ```js
 <HelpCrunchWidget
-  ref={widgetRef}
   organization="PASTE_YOUR_ORGANIZATION_HERE"
   appId="PASTE_YOUR_APPID_HERE"
+  user={{user_id: 'test_user', name: 'Test User'}}
+  shownStyle={{top: insets.top, bottom: insets.bottom}}
   onReady={onReady}
+  onNewUnreadChat={onNewUnreadChat}
   onError={onError}
-  onMessage={onMessage}
-  onChatClose={onChatClose}
-  onChatOpen={onChatOpen}
-  onCustomerMessage={onCustomerMessage}
-  onAgentMessage={onAgentMessage}
 />
+```
+
+```js
+await HelpCrunch.openChat();
 ```
 
 ## Step 2: Start Metro

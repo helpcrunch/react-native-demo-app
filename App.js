@@ -1,13 +1,11 @@
 import {NavigationContainer} from '@react-navigation/native';
 import React from 'react';
-
+import {View} from 'react-native';
+import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 
 import Router from './router';
 import Menu from './components/Menu';
-import {SafeAreaView, SafeAreaProvider} from "react-native-safe-area-context";
-
-import Helpcrunch from "./components/Helpcrunch";
-import {View} from "react-native";
+import Helpcrunch from './components/Helpcrunch';
 
 function App() {
   return (
@@ -16,12 +14,12 @@ function App() {
         <NavigationContainer>
           <View style={{flex: 1}}>
             <Router />
-            <Helpcrunch />
           </View>
           <Menu />
         </NavigationContainer>
-
       </SafeAreaView>
+      {/* Outside the safe area view: the widget covers the whole screen while the chat is open. */}
+      <Helpcrunch />
     </SafeAreaProvider>
   );
 }
