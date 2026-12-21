@@ -28,3 +28,17 @@ class AppDelegate: RCTAppDelegate {
 #endif
   }
 }
+
+// iOS 27 stops an app built with its SDK that does not use scenes. React Native 0.78 makes its window at launch;
+// the scene only shows it.
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+  var window: UIWindow?
+
+  func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+    guard let windowScene = scene as? UIWindowScene,
+          let window = (UIApplication.shared.delegate as? AppDelegate)?.window else { return }
+    window.windowScene = windowScene
+    self.window = window
+    window.makeKeyAndVisible()
+  }
+}

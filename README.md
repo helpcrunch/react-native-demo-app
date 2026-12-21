@@ -6,22 +6,28 @@ This is an basic example of integrating the Helpcrunch widget into ReactNative a
 
 ## Step 1: Prepare your widget
 
-Paste your {organization} & {appId} into the file ./components/Helpcrunch.js
+The demo uses [@helpcrunch/react-native-sdk](https://www.npmjs.com/package/@helpcrunch/react-native-sdk) 1.0 and `react-native-webview`.
+Paste your {organization} & {appId} into the file ./components/Helpcrunch.js:
 
 ```js
 <HelpCrunchWidget
-  ref={widgetRef}
   organization="PASTE_YOUR_ORGANIZATION_HERE"
   appId="PASTE_YOUR_APPID_HERE"
+  shownStyle={{top: insets.top, bottom: insets.bottom}}
   onReady={onReady}
-  onError={onError}
-  onMessage={onMessage}
-  onChatClose={onChatClose}
-  onChatOpen={onChatOpen}
-  onCustomerMessage={onCustomerMessage}
-  onAgentMessage={onAgentMessage}
+  onError={error => console.log('onError - ' + JSON.stringify(error))}
+  onNewUnreadChat={count => {
+    unreadChats.value = count;
+  }}
 />
 ```
+
+- `organization`: your subdomain, as in `your-organization.helpcrunch.com`.
+- `appId`: the application id from the web widget's installation snippet (Settings → Channels → Website widget).
+
+`HelpCrunchWidget` is mounted once, in `App.js` above the app's screens. The chat button in the bottom menu calls
+`HelpCrunch.openChat()` and shows the number of unread chats. The Methods screen calls the other methods of
+`HelpCrunch` and shows how each call ended.
 
 ## Step 2: Start Metro
 
