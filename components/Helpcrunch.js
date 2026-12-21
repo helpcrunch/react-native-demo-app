@@ -1,6 +1,6 @@
 import React from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {HelpCrunch, HelpCrunchWidget} from 'rn-helpcrunch';
+import {HelpCrunch, HelpCrunchWidget} from '@helpcrunch/react-native-sdk';
 import {isWidgetActive, unreadChats} from '../store';
 
 const Helpcrunch = () => {

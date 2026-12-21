@@ -14,6 +14,7 @@
     "update-pods": "cd ios && pod install --repo-update && cd .. "
   },
   "dependencies": {
+    "@helpcrunch/react-native-sdk": "^1.0.0",
     "@klarna/react-native-vector-drawable": "^0.5.1",
     "@preact/signals-react": "^3.0.1",
     "@react-native-community/masked-view": "^0.1.11",
@@ -30,8 +31,7 @@
     "react-native-screens": "^4.9.2",
     "react-native-swipe-gestures": "^1.0.5",
     "react-native-vector-image": "^0.4.5",
-    "react-native-webview": "^13.13.4",
-    "rn-helpcrunch": "^1.0.0"
+    "react-native-webview": "^13.13.4"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

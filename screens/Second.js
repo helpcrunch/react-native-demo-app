@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
-import {HelpCrunch} from 'rn-helpcrunch';
+import {HelpCrunch} from '@helpcrunch/react-native-sdk';
 
 // The widget's methods, as on the web: https://docs.helpcrunch.com/en/developers/methods
 const methods = [

@@ -6,7 +6,7 @@ This is an basic example of integrating the Helpcrunch widget into ReactNative a
 
 ## Step 1: Prepare your widget
 
-The demo uses [rn-helpcrunch](https://www.npmjs.com/package/rn-helpcrunch) 1.0 and `react-native-webview`.
+The demo uses [@helpcrunch/react-native-sdk](https://www.npmjs.com/package/@helpcrunch/react-native-sdk) 1.0 and `react-native-webview`.
 Paste your {organization} & {appId} into the file ./components/Helpcrunch.js:
 
 ```js

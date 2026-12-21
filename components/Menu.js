@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import {useNavigation} from '@react-navigation/native';
 import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
-import {HelpCrunch} from 'rn-helpcrunch';
+import {HelpCrunch} from '@helpcrunch/react-native-sdk';
 import VectorImage from 'react-native-vector-image';
 import { useSignalEffect } from "@preact/signals-react";
 import {isWidgetActive, unreadChats} from "../store";
