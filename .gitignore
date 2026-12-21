@@ -11,3 +11,6 @@ android/app/src/main/res/drawable
 ios/testhelpcrunch/Images.xcassets
 ios/build
 ios/Pods
+
+# Local Xcode environment (NODE_BINARY of one machine)
+ios/.xcode.env.local
